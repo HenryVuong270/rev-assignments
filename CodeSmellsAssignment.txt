@@ -1,0 +1,18 @@
+prompt:look through all of my classes for the banking project and identify any code smells
+
+
+•  BankingOperations.java is a “God class.”
+It handles JDBC access, validation, account creation, money transfers, transaction storage, filtering, and summaries. It should be separated into smaller service, repository, and utility classes.
+
+
+
+
+•  Balance mutation lacks savings-account rules.
+	SavingsAccount.java mentions a $100 minimum, but Account.withdraw() currently permits withdrawal below that limit. Enforce the rule specifically in SavingsAccount, or provide a balance-policy mechanism.
+
+
+Account.java mixes domain state with validation.
+	It should validate null balances and decimal scale, and avoid allowing accountBalance to become null.
+	•  Main.java has an oversized main loop.
+	Menu handling and console operations are spread across many private methods. This is difficult to test and maintain; introduce a dedicated console/controller class.
+
