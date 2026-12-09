@@ -1,0 +1,224 @@
+
+// ==========================================
+// Task 1: Calculate Simple Interest
+// ==========================================
+
+let P = 1000;
+let R = 5;
+let T = 2;
+
+let SI = (P * R * T) / 100;
+let totalAmount = P + SI;
+
+console.log("Task 1: Simple Interest");
+console.log("Simple Interest:", SI);
+console.log("Total Amount:", totalAmount);
+
+
+// ==========================================
+// Task 2: Even or Odd
+// ==========================================
+
+let number = 7;
+
+console.log("\nTask 2: Even or Odd");
+
+if (number % 2 === 0) {
+    console.log(number + " is Even");
+} else {
+    console.log(number + " is Odd");
+}
+
+
+// ==========================================
+// Task 3: Largest of Three Numbers
+// ==========================================
+
+let num1 = 15;
+let num2 = 25;
+let num3 = 10;
+
+console.log("\nTask 3: Largest of Three Numbers");
+
+if (num1 >= num2 && num1 >= num3) {
+    console.log("Largest number is:", num1);
+} else if (num2 >= num1 && num2 >= num3) {
+    console.log("Largest number is:", num2);
+} else {
+    console.log("Largest number is:", num3);
+}
+
+
+// ==========================================
+// Task 4: Grade Calculator
+// ==========================================
+
+let marks = 85;
+
+console.log("\nTask 4: Grade Calculator");
+
+if (marks >= 90 && marks <= 100) {
+    console.log("Grade: A");
+} else if (marks >= 75 && marks < 90) {
+    console.log("Grade: B");
+} else if (marks >= 50 && marks < 75) {
+    console.log("Grade: C");
+} else if (marks >= 0 && marks < 50) {
+    console.log("Grade: Fail");
+} else {
+    console.log("Invalid marks");
+}
+
+
+// ==========================================
+// Task 5: Factorial of a Number
+// ==========================================
+
+function factorial(n) {
+    let result = 1;
+
+    for (let i = 1; i <= n; i++) {
+        result *= i;
+    }
+
+    return result;
+}
+
+console.log("\nTask 5: Factorial");
+console.log("Factorial of 5:", factorial(5));
+
+
+// ==========================================
+// Task 6: Reverse a String
+// ==========================================
+
+function reverseString(str) {
+    return str.split("").reverse().join("");
+}
+
+console.log("\nTask 6: Reverse a String");
+console.log("Original: hello");
+console.log("Reversed:", reverseString("hello"));
+
+
+// ==========================================
+// Task 7: Array Operations
+// ==========================================
+
+let numbers = [12, 5, 8, 21, 3];
+
+let sum = 0;
+let largest = numbers[0];
+
+for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+
+    if (numbers[i] > largest) {
+        largest = numbers[i];
+    }
+}
+
+let evenNumbers = numbers.filter(num => num % 2 === 0);
+
+console.log("\nTask 7: Array Operations");
+console.log("Array:", numbers);
+console.log("Sum:", sum);
+console.log("Largest Element:", largest);
+console.log("Even Numbers:", evenNumbers);
+
+
+// ==========================================
+// Task 8: Count Vowels
+// ==========================================
+
+function countVowels(str) {
+    let count = 0;
+    let vowels = "aeiou";
+
+    for (let char of str.toLowerCase()) {
+        if (vowels.includes(char)) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+console.log("\nTask 8: Count Vowels");
+console.log("Number of vowels in hello:", countVowels("hello"));
+
+
+// ==========================================
+// Task 9: Student Object
+// ==========================================
+
+let student = {
+    name: "John",
+    rollNo: 101,
+    marks: [85, 90, 80],
+
+    getAverage: function () {
+        let total = 0;
+
+        for (let mark of this.marks) {
+            total += mark;
+        }
+
+        return total / this.marks.length;
+    }
+};
+
+console.log("\nTask 9: Student Object");
+console.log("Name:", student.name);
+console.log("Roll Number:", student.rollNo);
+console.log("Marks:", student.marks);
+console.log("Average:", student.getAverage());
+
+
+// ==========================================
+// Task 10: Employee and PermanentEmployee
+// Implement Inheritance
+// ==========================================
+
+class Employee {
+    constructor(name, id, salary) {
+        this.name = name;
+        this.id = id;
+        this.salary = salary;
+    }
+
+    displayDetails() {
+        console.log("Employee Name:", this.name);
+        console.log("Employee ID:", this.id);
+        console.log("Salary:", this.salary);
+    }
+}
+
+class PermanentEmployee extends Employee {
+    constructor(name, id, salary, bonus) {
+        super(name, id, salary);
+        this.bonus = bonus;
+    }
+
+    displayDetails() {
+        console.log("Employee Name:", this.name);
+        console.log("Employee ID:", this.id);
+        console.log("Salary:", this.salary);
+        console.log("Bonus:", this.bonus);
+        console.log("Total Salary:", this.salary + this.bonus);
+    }
+}
+
+// Create Employee object
+let emp1 = new Employee("Alice", 101, 30000);
+
+// Create PermanentEmployee object
+let emp2 = new PermanentEmployee("Bob", 102, 40000, 5000);
+
+console.log("\nTask 10: Employee Details");
+
+console.log("\nRegular Employee:");
+emp1.displayDetails();
+
+console.log("\nPermanent Employee:");
+emp2.displayDetails();
