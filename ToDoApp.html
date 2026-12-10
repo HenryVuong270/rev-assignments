@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        #todo {
+            margin-bottom: 20px;
+        }
+
+        #input {
+            padding: 12px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        #taskList li {
+            background-color: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #taskList li span {
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h2>TO DO LIST</h2>
+    <form id="todo">
+        <input type="text" id="input" placeholder="Enter a tak (max 25 chars)">
+        <button type="submit" id="butn">Add</button>
+    </form>
+
+    <p id="messageBox"></p>
+
+    <ul id="taskList"></ul>
+
+    <script>
+
+
+        let todoForm = document.getElementById("todo");
+        let taskInput = document.getElementById("input");
+        let taskList = document.getElementById("taskList");
+
+        let tasks = [];
+        let MAX_LENGTH = 25;
+
+
+        function showTasks() {
+
+            taskList.innerHTML = "";
+
+            for (let i = 0; i < tasks.length; i++) {
+
+                let currentTask = tasks[i];
+
+                let li = document.createElement("li");
+
+                if (currentTask.completed === true) {
+                    li.classList.add("completed");
+                }
+
+                let span = document.createElement("span");
+
+                span.textContent = currentTask.text;
+
+                span.addEventListener("click", function () {
+                    toggleTask(i);
+                });
+
+                let deleteBtn = document.createElement("button");
+
+                deleteBtn.textContent = "delete";
+
+                deleteBtn.addEventListener("click", function () {
+                    deleteTask(i);
+                });
+
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+
+                taskList.appendChild(li);
+            }
+        }
+
+
+        // ADD TASK
+        function addTask() {
+
+            let taskText = taskInput.value.trim();
+
+            if (taskText === "") {
+                console.log("Error: Please enter a task!");
+                return;
+            }
+
+            if (taskText.length > MAX_LENGTH) {
+                console.log("Error: Task is too long!");
+                return;
+            }
+
+            let newTask = {
+                text: taskText,
+                completed: false
+            };
+
+            tasks.push(newTask);
+
+            taskInput.value = "";
+
+            showTasks();
+
+            console.log("Task added:", taskText);
+        }
+
+
+        // MARK TASK AS COMPLETED
+        function toggleTask(index) {
+
+            tasks[index].completed = !tasks[index].completed;
+
+            showTasks();
+
+            console.log("Task status updated:", tasks[index].text);
+        }
+
+
+        // DELETE TASK
+        function deleteTask(index) {
+
+            let removedTask = tasks[index].text;
+
+            tasks.splice(index, 1);
+
+            showTasks();
+
+            console.log("Task deleted:", removedTask);
+        }
+
+
+        // FORM EVENT LISTENER
+        todoForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            addTask();
+
+        });
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>
