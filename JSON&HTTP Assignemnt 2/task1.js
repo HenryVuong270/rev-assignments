@@ -1,4 +1,3 @@
-t
 const product = {
     id: 101,
     name: "Laptop",
