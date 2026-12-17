@@ -1,0 +1,10 @@
+# credentials
+resources/db.properties
+src/main/resources/db.properties
+
+# build output and IDE files
+bin/
+target/
+.settings/
+.classpath
+.project
