@@ -1,0 +1,13 @@
+# credentials - never commit the real file (commit db.properties.example instead)
+resources/db.properties
+src/main/resources/db.properties
+
+# build output and IDE files
+bin/
+target/
+out/
+.settings/
+.classpath
+.project
+.idea/
+*.iml
